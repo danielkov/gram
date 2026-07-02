@@ -77,8 +77,9 @@ func (i *ToolsCallAuthzInterceptor) InterceptToolsCallRequest(ctx context.Contex
 	}
 
 	return i.authz.Require(ctx, authz.MCPToolCallCheck(i.mcpServerID, authz.MCPToolCallDimensions{
-		Tool:        call.Params.Name,
-		Disposition: "",
-		ProjectID:   i.projectID,
+		Tool:            call.Params.Name,
+		Disposition:     "",
+		ProjectID:       i.projectID,
+		ToolAnnotations: "",
 	}))
 }
