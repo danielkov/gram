@@ -11,17 +11,19 @@ import { GramCore } from "../core.js";
 import { accessListShadowMCPInventory } from "../funcs/accessListShadowMCPInventory.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
-import * as components from "../models/components/index.js";
-import * as operations from "../models/operations/index.js";
+import { ListShadowMCPInventoryResult } from "../models/components/listshadowmcpinventoryresult.js";
+import {
+  ListShadowMCPInventoryRequest,
+  ListShadowMCPInventorySecurity,
+} from "../models/operations/listshadowmcpinventory.js";
 import { unwrapAsync } from "../types/fp.js";
-export type ShadowMCPInventoryQueryData =
-  components.ListShadowMCPInventoryResult;
+export type ShadowMCPInventoryQueryData = ListShadowMCPInventoryResult;
 
 export function prefetchShadowMCPInventory(
   queryClient: QueryClient,
   client$: GramCore,
-  request: operations.ListShadowMCPInventoryRequest,
-  security?: operations.ListShadowMCPInventorySecurity | undefined,
+  request: ListShadowMCPInventoryRequest,
+  security?: ListShadowMCPInventorySecurity | undefined,
   options?: RequestOptions,
 ): Promise<void> {
   return queryClient.prefetchQuery({
@@ -36,8 +38,8 @@ export function prefetchShadowMCPInventory(
 
 export function buildShadowMCPInventoryQuery(
   client$: GramCore,
-  request: operations.ListShadowMCPInventoryRequest,
-  security?: operations.ListShadowMCPInventorySecurity | undefined,
+  request: ListShadowMCPInventoryRequest,
+  security?: ListShadowMCPInventorySecurity | undefined,
   options?: RequestOptions,
 ): {
   queryKey: QueryKey;
