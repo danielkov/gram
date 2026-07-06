@@ -22,7 +22,10 @@ jobs:
           git fetch origin "$BASE_REF"
           CHANGED_FILES=$(git diff --name-only "origin/$BASE_REF"...HEAD)
 
-          HOOKS_CHANGED=$(echo "$CHANGED_FILES" | grep -E '^hooks/' | grep -v -E '^hooks/plugin-claude-test/' || true)
+          # Only the checked-in plugin fixtures mirror generate.go output; the
+          # Go binary sources under hooks/ (cmd, relay, sdk, installers) do not
+          # flow into plugin generation.
+          HOOKS_CHANGED=$(echo "$CHANGED_FILES" | grep -E '^hooks/plugin-' | grep -v -E '^hooks/plugin-claude-test/' || true)
           GENERATE_CHANGED=$(echo "$CHANGED_FILES" | grep -E '^server/internal/plugins/generate\.go$' || true)
 
           if [ -n "$HOOKS_CHANGED" ] && [ -z "$GENERATE_CHANGED" ]; then
