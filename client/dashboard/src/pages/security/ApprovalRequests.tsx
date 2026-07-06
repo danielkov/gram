@@ -22,10 +22,7 @@ export default function ApprovalRequests(): JSX.Element {
               access rules.
             </Page.Section.Description>
             <Page.Section.Body>
-              <ApprovalRequestsContent
-                projectID={project.id}
-                projectSlug={project.slug}
-              />
+              <ApprovalRequestsContent projectSlug={project.slug} />
             </Page.Section.Body>
           </Page.Section>
         </RequireScope>
