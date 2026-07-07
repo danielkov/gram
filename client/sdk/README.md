@@ -307,6 +307,20 @@ run();
 * [updateAwsIam](docs/sdks/externalcredentials/README.md#updateawsiam) - updateAwsIamCredential externalCredentials
 * [updateGcpIam](docs/sdks/externalcredentials/README.md#updategcpiam) - updateGcpIamCredential externalCredentials
 
+### [ExternalKeys](docs/sdks/externalkeys/README.md)
+
+* [createAwsKms](docs/sdks/externalkeys/README.md#createawskms) - createAwsKmsKey externalKeys
+* [createGcpKms](docs/sdks/externalkeys/README.md#creategcpkms) - createGcpKmsKey externalKeys
+* [deleteAwsKms](docs/sdks/externalkeys/README.md#deleteawskms) - deleteAwsKmsKey externalKeys
+* [deleteGcpKms](docs/sdks/externalkeys/README.md#deletegcpkms) - deleteGcpKmsKey externalKeys
+* [getAwsKms](docs/sdks/externalkeys/README.md#getawskms) - getAwsKmsKey externalKeys
+* [getGcpKms](docs/sdks/externalkeys/README.md#getgcpkms) - getGcpKmsKey externalKeys
+* [list](docs/sdks/externalkeys/README.md#list) - listExternalKeys externalKeys
+* [listAwsKms](docs/sdks/externalkeys/README.md#listawskms) - listAwsKmsKeys externalKeys
+* [listGcpKms](docs/sdks/externalkeys/README.md#listgcpkms) - listGcpKmsKeys externalKeys
+* [updateAwsKms](docs/sdks/externalkeys/README.md#updateawskms) - updateAwsKmsKey externalKeys
+* [updateGcpKms](docs/sdks/externalkeys/README.md#updategcpkms) - updateGcpKmsKey externalKeys
+
 ### [Features](docs/sdks/features/README.md)
 
 * [get](docs/sdks/features/README.md#get) - getProductFeatures features
@@ -830,6 +844,17 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`externalCredentialsListGcpIam`](docs/sdks/externalcredentials/README.md#listgcpiam) - listGcpIamCredentials externalCredentials
 - [`externalCredentialsUpdateAwsIam`](docs/sdks/externalcredentials/README.md#updateawsiam) - updateAwsIamCredential externalCredentials
 - [`externalCredentialsUpdateGcpIam`](docs/sdks/externalcredentials/README.md#updategcpiam) - updateGcpIamCredential externalCredentials
+- [`externalKeysCreateAwsKms`](docs/sdks/externalkeys/README.md#createawskms) - createAwsKmsKey externalKeys
+- [`externalKeysCreateGcpKms`](docs/sdks/externalkeys/README.md#creategcpkms) - createGcpKmsKey externalKeys
+- [`externalKeysDeleteAwsKms`](docs/sdks/externalkeys/README.md#deleteawskms) - deleteAwsKmsKey externalKeys
+- [`externalKeysDeleteGcpKms`](docs/sdks/externalkeys/README.md#deletegcpkms) - deleteGcpKmsKey externalKeys
+- [`externalKeysGetAwsKms`](docs/sdks/externalkeys/README.md#getawskms) - getAwsKmsKey externalKeys
+- [`externalKeysGetGcpKms`](docs/sdks/externalkeys/README.md#getgcpkms) - getGcpKmsKey externalKeys
+- [`externalKeysList`](docs/sdks/externalkeys/README.md#list) - listExternalKeys externalKeys
+- [`externalKeysListAwsKms`](docs/sdks/externalkeys/README.md#listawskms) - listAwsKmsKeys externalKeys
+- [`externalKeysListGcpKms`](docs/sdks/externalkeys/README.md#listgcpkms) - listGcpKmsKeys externalKeys
+- [`externalKeysUpdateAwsKms`](docs/sdks/externalkeys/README.md#updateawskms) - updateAwsKmsKey externalKeys
+- [`externalKeysUpdateGcpKms`](docs/sdks/externalkeys/README.md#updategcpkms) - updateGcpKmsKey externalKeys
 - [`externalReceiveWorkOSWebhook`](docs/sdks/external/README.md#receiveworkoswebhook) - receiveWorkOSWebhook external
 - [`featuresGet`](docs/sdks/features/README.md#get) - getProductFeatures features
 - [`featuresSet`](docs/sdks/features/README.md#set) - setProductFeature features
@@ -1149,6 +1174,7 @@ To learn about this feature and how to get started, check
 - [`useCollectionsUpdateMutation`](docs/sdks/collections/README.md#update) - update collections
 - [`useCreateAPIKeyMutation`](docs/sdks/keys/README.md#create) - createKey keys
 - [`useCreateAwsIamCredentialMutation`](docs/sdks/externalcredentials/README.md#createawsiam) - createAwsIamCredential externalCredentials
+- [`useCreateAwsKmsKeyMutation`](docs/sdks/externalkeys/README.md#createawskms) - createAwsKmsKey externalKeys
 - [`useCreateCheckoutMutation`](docs/sdks/usage/README.md#createcheckout) - createCheckout usage
 - [`useCreateCimdOrganizationRemoteSessionClientMutation`](docs/sdks/organizationremotesessionissuers/README.md#createcimdclient) - createCimdClient organizationRemoteSessionIssuers
 - [`useCreateCimdRemoteSessionClientMutation`](docs/sdks/remotesessionclients/README.md#createcimd) - createCimd remoteSessionClients
@@ -1156,6 +1182,7 @@ To learn about this feature and how to get started, check
 - [`useCreateDeploymentMutation`](docs/sdks/deployments/README.md#create) - createDeployment deployments
 - [`useCreateEnvironmentMutation`](docs/sdks/environments/README.md#create) - createEnvironment environments
 - [`useCreateGcpIamCredentialMutation`](docs/sdks/externalcredentials/README.md#creategcpiam) - createGcpIamCredential externalCredentials
+- [`useCreateGcpKmsKeyMutation`](docs/sdks/externalkeys/README.md#creategcpkms) - createGcpKmsKey externalKeys
 - [`useCreateGlobalRemoteSessionClientMutation`](docs/sdks/adminremotesessions/README.md#createglobalclient) - createGlobalClient adminRemoteSessions
 - [`useCreateGlobalRemoteSessionIssuerMutation`](docs/sdks/adminremotesessions/README.md#createglobalissuer) - createGlobalIssuer adminRemoteSessions
 - [`useCreateGlobalToolVariationGroupMutation`](docs/sdks/variations/README.md#createglobal) - createGlobal variations
@@ -1183,9 +1210,11 @@ To learn about this feature and how to get started, check
 - [`useCustomDomainMcpEndpoints`](docs/sdks/domains/README.md#listmcpendpoints) - listMcpEndpoints domains
 - [`useDeleteAIIntegrationConfigMutation`](docs/sdks/aiintegrations/README.md#deleteconfig) - deleteConfig aiIntegrations
 - [`useDeleteAwsIamCredentialMutation`](docs/sdks/externalcredentials/README.md#deleteawsiam) - deleteAwsIamCredential externalCredentials
+- [`useDeleteAwsKmsKeyMutation`](docs/sdks/externalkeys/README.md#deleteawskms) - deleteAwsKmsKey externalKeys
 - [`useDeleteDomainMutation`](docs/sdks/domains/README.md#deletedomain) - deleteDomain domains
 - [`useDeleteEnvironmentMutation`](docs/sdks/environments/README.md#deletebyslug) - deleteEnvironment environments
 - [`useDeleteGcpIamCredentialMutation`](docs/sdks/externalcredentials/README.md#deletegcpiam) - deleteGcpIamCredential externalCredentials
+- [`useDeleteGcpKmsKeyMutation`](docs/sdks/externalkeys/README.md#deletegcpkms) - deleteGcpKmsKey externalKeys
 - [`useDeleteGlobalRemoteSessionClientMutation`](docs/sdks/adminremotesessions/README.md#deleteglobalclient) - deleteGlobalClient adminRemoteSessions
 - [`useDeleteGlobalRemoteSessionIssuerMutation`](docs/sdks/adminremotesessions/README.md#deleteglobalissuer) - deleteGlobalIssuer adminRemoteSessions
 - [`useDeleteGlobalVariationMutation`](docs/sdks/variations/README.md#deleteglobal) - deleteGlobal variations
@@ -1226,10 +1255,12 @@ To learn about this feature and how to get started, check
 - [`useGenerateWorkOSAdminPortalLinkMutation`](docs/sdks/organizations/README.md#generateworkosadminportallink) - generateWorkOSAdminPortalLink organizations
 - [`useGetAssistantMemory`](docs/sdks/assistantmemories/README.md#get) - getAssistantMemory assistantMemories
 - [`useGetAwsIamCredential`](docs/sdks/externalcredentials/README.md#getawsiam) - getAwsIamCredential externalCredentials
+- [`useGetAwsKmsKey`](docs/sdks/externalkeys/README.md#getawskms) - getAwsKmsKey externalKeys
 - [`useGetCreditUsage`](docs/sdks/chat/README.md#creditusage) - creditUsage chat
 - [`useGetDomain`](docs/sdks/domains/README.md#getdomain) - getDomain domains
 - [`useGetEmployeeDataFlowGraph`](docs/sdks/telemetry/README.md#getemployeedataflowgraph) - getEmployeeDataFlowGraph telemetry
 - [`useGetGcpIamCredential`](docs/sdks/externalcredentials/README.md#getgcpiam) - getGcpIamCredential externalCredentials
+- [`useGetGcpKmsKey`](docs/sdks/externalkeys/README.md#getgcpkms) - getGcpKmsKey externalKeys
 - [`useGetHooksSummary`](docs/sdks/telemetry/README.md#gethookssummary) - getHooksSummary telemetry
 - [`useGetMcpEndpoint`](docs/sdks/mcpendpoints/README.md#get) - getMcpEndpoint mcpEndpoints
 - [`useGetMcpMetadata`](docs/sdks/mcpmetadata/README.md#get) - getMcpMetadata mcpMetadata
@@ -1271,14 +1302,17 @@ To learn about this feature and how to get started, check
 - [`useListAssistantMemories`](docs/sdks/assistantmemories/README.md#list) - listAssistantMemories assistantMemories
 - [`useListAttributeKeys`](docs/sdks/telemetry/README.md#listattributekeys) - listAttributeKeys telemetry
 - [`useListAwsIamCredentials`](docs/sdks/externalcredentials/README.md#listawsiam) - listAwsIamCredentials externalCredentials
+- [`useListAwsKmsKeys`](docs/sdks/externalkeys/README.md#listawskms) - listAwsKmsKeys externalKeys
 - [`useListChats`](docs/sdks/chat/README.md#list) - listChats chat
 - [`useListChatSources`](docs/sdks/chat/README.md#listsources) - listSources chat
 - [`useListCollections`](docs/sdks/collections/README.md#list) - list collections
 - [`useListDeployments`](docs/sdks/deployments/README.md#list) - listDeployments deployments
 - [`useListEnvironments`](docs/sdks/environments/README.md#list) - listEnvironments environments
 - [`useListExternalCredentials`](docs/sdks/externalcredentials/README.md#list) - listExternalCredentials externalCredentials
+- [`useListExternalKeys`](docs/sdks/externalkeys/README.md#list) - listExternalKeys externalKeys
 - [`useListFilterOptions`](docs/sdks/telemetry/README.md#listfilteroptions) - listFilterOptions telemetry
 - [`useListGcpIamCredentials`](docs/sdks/externalcredentials/README.md#listgcpiam) - listGcpIamCredentials externalCredentials
+- [`useListGcpKmsKeys`](docs/sdks/externalkeys/README.md#listgcpkms) - listGcpKmsKeys externalKeys
 - [`useListHooksTraces`](docs/sdks/telemetry/README.md#listhookstraces) - listHooksTraces telemetry
 - [`useListIntegrations`](docs/sdks/integrations/README.md#list) - list integrations
 - [`useListInvites`](docs/sdks/organizations/README.md#listinvites) - listInvites organizations
@@ -1435,9 +1469,11 @@ To learn about this feature and how to get started, check
 - [`useTriggers`](docs/sdks/triggers/README.md#list) - listTriggerInstances triggers
 - [`useTunneledMcpServers`](docs/sdks/tunneledmcp/README.md#listservers) - listServers tunneledMcp
 - [`useUpdateAwsIamCredentialMutation`](docs/sdks/externalcredentials/README.md#updateawsiam) - updateAwsIamCredential externalCredentials
+- [`useUpdateAwsKmsKeyMutation`](docs/sdks/externalkeys/README.md#updateawskms) - updateAwsKmsKey externalKeys
 - [`useUpdateDomainMutation`](docs/sdks/domains/README.md#updatedomain) - updateDomain domains
 - [`useUpdateEnvironmentMutation`](docs/sdks/environments/README.md#updatebyslug) - updateEnvironment environments
 - [`useUpdateGcpIamCredentialMutation`](docs/sdks/externalcredentials/README.md#updategcpiam) - updateGcpIamCredential externalCredentials
+- [`useUpdateGcpKmsKeyMutation`](docs/sdks/externalkeys/README.md#updategcpkms) - updateGcpKmsKey externalKeys
 - [`useUpdateGlobalRemoteSessionClientMutation`](docs/sdks/adminremotesessions/README.md#updateglobalclient) - updateGlobalClient adminRemoteSessions
 - [`useUpdateGlobalRemoteSessionIssuerMutation`](docs/sdks/adminremotesessions/README.md#updateglobalissuer) - updateGlobalIssuer adminRemoteSessions
 - [`useUpdateInviteRoleMutation`](docs/sdks/organizations/README.md#updateinviterole) - updateInviteRole organizations
