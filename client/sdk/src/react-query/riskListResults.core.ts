@@ -50,6 +50,7 @@ export function buildRiskListResultsQuery(
       ruleId: request?.ruleId,
       userId: request?.userId,
       uniqueMatch: request?.uniqueMatch,
+      nonAssistant: request?.nonAssistant,
       from: request?.from,
       to: request?.to,
       cursor: request?.cursor,
@@ -90,6 +91,7 @@ export function queryKeyRiskListResults(
     ruleId?: string | undefined;
     userId?: string | undefined;
     uniqueMatch?: boolean | undefined;
+    nonAssistant?: boolean | undefined;
     from?: Date | undefined;
     to?: Date | undefined;
     cursor?: string | undefined;
