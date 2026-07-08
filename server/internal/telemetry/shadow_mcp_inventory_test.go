@@ -104,6 +104,64 @@ func TestShadowMCPInventoryURLs_PaginatesLastSeen(t *testing.T) {
 	}, inventoryURLRows(secondPage))
 }
 
+func TestShadowMCPInventoryURLs_PaginatesLastCalledThenLastSeen(t *testing.T) {
+	t.Parallel()
+
+	ctx, ti := newTestLogsService(t)
+	projectID := uuid.NewString()
+	base := time.Date(2026, 6, 29, 12, 45, 0, 0, time.UTC)
+
+	require.NoError(t, ti.chClient.UpsertShadowMCPInventoryURLs(ctx, []telemetryRepo.UpsertShadowMCPInventoryURLParams{
+		{GramProjectID: projectID, CanonicalServerURL: "https://never-called.example.com/mcp", URLHost: "never-called.example.com", ServerName: "Never Called", SeenAt: base.Add(5 * time.Minute), FirstSeen: time.Time{}, LastSeen: time.Time{}, UpdatedAt: time.Time{}},
+		{GramProjectID: projectID, CanonicalServerURL: "https://most-recent-call.example.com/mcp", URLHost: "most-recent-call.example.com", ServerName: "Most Recent Call", SeenAt: base, FirstSeen: time.Time{}, LastSeen: time.Time{}, UpdatedAt: time.Time{}},
+		{GramProjectID: projectID, CanonicalServerURL: "https://same-call-newer-seen.example.com/mcp", URLHost: "same-call-newer-seen.example.com", ServerName: "Same Call Newer Seen", SeenAt: base.Add(3 * time.Minute), FirstSeen: time.Time{}, LastSeen: time.Time{}, UpdatedAt: time.Time{}},
+		{GramProjectID: projectID, CanonicalServerURL: "https://same-call-older-seen.example.com/mcp", URLHost: "same-call-older-seen.example.com", ServerName: "Same Call Older Seen", SeenAt: base.Add(2 * time.Minute), FirstSeen: time.Time{}, LastSeen: time.Time{}, UpdatedAt: time.Time{}},
+	}))
+
+	insertHistoricalShadowMCPCall(t, ctx, ti, historicalShadowMCPCall{
+		ProjectID:  projectID,
+		ServerURL:  "https://most-recent-call.example.com/mcp",
+		ServerName: "Most Recent Call",
+		UserEmail:  "ada@example.com",
+		ObservedAt: base.Add(4 * time.Minute),
+	})
+	insertHistoricalShadowMCPCall(t, ctx, ti, historicalShadowMCPCall{
+		ProjectID:  projectID,
+		ServerURL:  "https://same-call-newer-seen.example.com/mcp",
+		ServerName: "Same Call Newer Seen",
+		UserEmail:  "ada@example.com",
+		ObservedAt: base.Add(time.Minute),
+	})
+	insertHistoricalShadowMCPCall(t, ctx, ti, historicalShadowMCPCall{
+		ProjectID:  projectID,
+		ServerURL:  "https://same-call-older-seen.example.com/mcp",
+		ServerName: "Same Call Older Seen",
+		UserEmail:  "ada@example.com",
+		ObservedAt: base.Add(time.Minute),
+	})
+
+	firstPage := requireShadowMCPInventoryURLsEventuallyEqual(ctx, t, ti, telemetryRepo.ListShadowMCPInventoryURLsParams{
+		GramProjectID: projectID,
+		Limit:         2,
+		Cursor:        "",
+	}, []string{
+		"https://most-recent-call.example.com/mcp",
+		"https://same-call-newer-seen.example.com/mcp",
+	})
+
+	cursor, err := telemetryRepo.EncodeShadowMCPInventoryURLCursor(firstPage[1])
+	require.NoError(t, err)
+
+	requireShadowMCPInventoryURLsEventuallyEqual(ctx, t, ti, telemetryRepo.ListShadowMCPInventoryURLsParams{
+		GramProjectID: projectID,
+		Limit:         2,
+		Cursor:        cursor,
+	}, []string{
+		"https://same-call-older-seen.example.com/mcp",
+		"https://never-called.example.com/mcp",
+	})
+}
+
 func TestShadowMCPInventoryURLs_RejectsInvalidCursor(t *testing.T) {
 	t.Parallel()
 
@@ -114,10 +172,16 @@ func TestShadowMCPInventoryURLs_RejectsInvalidCursor(t *testing.T) {
 	invalidBase64 := "not base64"
 	invalidJSON := base64.RawURLEncoding.EncodeToString([]byte("not-json"))
 	missingURL := encodeRawInventoryURLCursor(t, map[string]any{
-		"last_seen_unix_nano": lastSeen.UnixNano(),
+		"last_called_unix_nano": int64(0),
+		"last_seen_unix_nano":   lastSeen.UnixNano(),
+	})
+	missingLastCalled := encodeRawInventoryURLCursor(t, map[string]any{
+		"canonical_server_url": "https://alpha.example.com/mcp",
+		"last_seen_unix_nano":  lastSeen.UnixNano(),
 	})
 	missingLastSeen := encodeRawInventoryURLCursor(t, map[string]any{
-		"canonical_server_url": "https://alpha.example.com/mcp",
+		"canonical_server_url":  "https://alpha.example.com/mcp",
+		"last_called_unix_nano": int64(0),
 	})
 
 	invalidCursors := []struct {
@@ -127,6 +191,7 @@ func TestShadowMCPInventoryURLs_RejectsInvalidCursor(t *testing.T) {
 		{name: "invalid base64", cursor: invalidBase64},
 		{name: "invalid JSON", cursor: invalidJSON},
 		{name: "missing URL", cursor: missingURL},
+		{name: "missing last called", cursor: missingLastCalled},
 		{name: "missing last seen", cursor: missingLastSeen},
 	}
 
@@ -479,6 +544,26 @@ func requireShadowMCPInventoryURLsEventually(
 		rows, err = ti.chClient.ListShadowMCPInventoryURLs(ctx, params)
 		require.NoError(c, err)
 		require.Len(c, rows, wantLen)
+	}, 5*time.Second, 100*time.Millisecond)
+
+	return rows
+}
+
+func requireShadowMCPInventoryURLsEventuallyEqual(
+	ctx context.Context,
+	t *testing.T,
+	ti *testInstance,
+	params telemetryRepo.ListShadowMCPInventoryURLsParams,
+	want []string,
+) []telemetryRepo.ShadowMCPInventoryURLRow {
+	t.Helper()
+
+	var rows []telemetryRepo.ShadowMCPInventoryURLRow
+	require.EventuallyWithT(t, func(c *assert.CollectT) {
+		var err error
+		rows, err = ti.chClient.ListShadowMCPInventoryURLs(ctx, params)
+		require.NoError(c, err)
+		require.Equal(c, want, inventoryURLRows(rows))
 	}, 5*time.Second, 100*time.Millisecond)
 
 	return rows
