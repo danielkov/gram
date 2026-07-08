@@ -8,7 +8,7 @@ import {
   UseMutationResult,
 } from "@tanstack/react-query";
 import { GramCore } from "../core.js";
-import { accessUpsertShadowMCPInventoryAllowRule } from "../funcs/accessUpsertShadowMCPInventoryAllowRule.js";
+import { accessUpsertShadowMCPInventoryPolicyBypass } from "../funcs/accessUpsertShadowMCPInventoryPolicyBypass.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
 import { ShadowMCPInventoryURLState } from "../models/components/shadowmcpinventoryurlstate.js";
@@ -24,23 +24,23 @@ import { ResponseValidationError } from "../models/errors/responsevalidationerro
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import { ServiceError } from "../models/errors/serviceerror.js";
 import {
-  UpsertShadowMCPInventoryAllowRuleRequest,
-  UpsertShadowMCPInventoryAllowRuleSecurity,
-} from "../models/operations/upsertshadowmcpinventoryallowrule.js";
+  UpsertShadowMCPInventoryPolicyBypassRequest,
+  UpsertShadowMCPInventoryPolicyBypassSecurity,
+} from "../models/operations/upsertshadowmcpinventorypolicybypass.js";
 import { unwrapAsync } from "../types/fp.js";
 import { useGramContext } from "./_context.js";
 import { MutationHookOptions } from "./_types.js";
 
-export type UpsertShadowMCPInventoryAllowRuleMutationVariables = {
-  request: UpsertShadowMCPInventoryAllowRuleRequest;
-  security?: UpsertShadowMCPInventoryAllowRuleSecurity | undefined;
+export type UpsertShadowMCPInventoryPolicyBypassMutationVariables = {
+  request: UpsertShadowMCPInventoryPolicyBypassRequest;
+  security?: UpsertShadowMCPInventoryPolicyBypassSecurity | undefined;
   options?: RequestOptions;
 };
 
-export type UpsertShadowMCPInventoryAllowRuleMutationData =
+export type UpsertShadowMCPInventoryPolicyBypassMutationData =
   ShadowMCPInventoryURLState;
 
-export type UpsertShadowMCPInventoryAllowRuleMutationError =
+export type UpsertShadowMCPInventoryPolicyBypassMutationError =
   | ServiceError
   | GramError
   | ResponseValidationError
@@ -52,49 +52,49 @@ export type UpsertShadowMCPInventoryAllowRuleMutationError =
   | SDKValidationError;
 
 /**
- * upsertShadowMCPInventoryAllowRule access
+ * upsertShadowMCPInventoryPolicyBypass access
  *
  * @remarks
  * Create or modify a Shadow MCP URL allow decision for selected blocking policies.
  */
-export function useUpsertShadowMCPInventoryAllowRuleMutation(
+export function useUpsertShadowMCPInventoryPolicyBypassMutation(
   options?: MutationHookOptions<
-    UpsertShadowMCPInventoryAllowRuleMutationData,
-    UpsertShadowMCPInventoryAllowRuleMutationError,
-    UpsertShadowMCPInventoryAllowRuleMutationVariables
+    UpsertShadowMCPInventoryPolicyBypassMutationData,
+    UpsertShadowMCPInventoryPolicyBypassMutationError,
+    UpsertShadowMCPInventoryPolicyBypassMutationVariables
   >,
 ): UseMutationResult<
-  UpsertShadowMCPInventoryAllowRuleMutationData,
-  UpsertShadowMCPInventoryAllowRuleMutationError,
-  UpsertShadowMCPInventoryAllowRuleMutationVariables
+  UpsertShadowMCPInventoryPolicyBypassMutationData,
+  UpsertShadowMCPInventoryPolicyBypassMutationError,
+  UpsertShadowMCPInventoryPolicyBypassMutationVariables
 > {
   const client = useGramContext();
   return useMutation({
-    ...buildUpsertShadowMCPInventoryAllowRuleMutation(client, options),
+    ...buildUpsertShadowMCPInventoryPolicyBypassMutation(client, options),
     ...options,
   });
 }
 
-export function mutationKeyUpsertShadowMCPInventoryAllowRule(): MutationKey {
-  return ["@gram/client", "access", "upsertShadowMCPInventoryAllowRule"];
+export function mutationKeyUpsertShadowMCPInventoryPolicyBypass(): MutationKey {
+  return ["@gram/client", "access", "upsertShadowMCPInventoryPolicyBypass"];
 }
 
-export function buildUpsertShadowMCPInventoryAllowRuleMutation(
+export function buildUpsertShadowMCPInventoryPolicyBypassMutation(
   client$: GramCore,
   hookOptions?: RequestOptions,
 ): {
   mutationKey: MutationKey;
   mutationFn: (
-    variables: UpsertShadowMCPInventoryAllowRuleMutationVariables,
-  ) => Promise<UpsertShadowMCPInventoryAllowRuleMutationData>;
+    variables: UpsertShadowMCPInventoryPolicyBypassMutationVariables,
+  ) => Promise<UpsertShadowMCPInventoryPolicyBypassMutationData>;
 } {
   return {
-    mutationKey: mutationKeyUpsertShadowMCPInventoryAllowRule(),
-    mutationFn: function upsertShadowMCPInventoryAllowRuleMutationFn({
+    mutationKey: mutationKeyUpsertShadowMCPInventoryPolicyBypass(),
+    mutationFn: function upsertShadowMCPInventoryPolicyBypassMutationFn({
       request,
       security,
       options,
-    }): Promise<UpsertShadowMCPInventoryAllowRuleMutationData> {
+    }): Promise<UpsertShadowMCPInventoryPolicyBypassMutationData> {
       const mergedOptions = {
         ...hookOptions,
         ...options,
@@ -107,7 +107,7 @@ export function buildUpsertShadowMCPInventoryAllowRuleMutation(
           ),
         },
       };
-      return unwrapAsync(accessUpsertShadowMCPInventoryAllowRule(
+      return unwrapAsync(accessUpsertShadowMCPInventoryPolicyBypass(
         client$,
         request,
         security,

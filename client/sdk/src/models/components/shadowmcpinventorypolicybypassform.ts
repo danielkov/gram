@@ -5,23 +5,23 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 
-export type ShadowMCPInventoryAllowRuleForm = {
+export type ShadowMCPInventoryPolicyBypassForm = {
   policyIds: Array<string>;
   projectId: string;
   serverUrl: string;
 };
 
 /** @internal */
-export type ShadowMCPInventoryAllowRuleForm$Outbound = {
+export type ShadowMCPInventoryPolicyBypassForm$Outbound = {
   policy_ids: Array<string>;
   project_id: string;
   server_url: string;
 };
 
 /** @internal */
-export const ShadowMCPInventoryAllowRuleForm$outboundSchema: z.ZodMiniType<
-  ShadowMCPInventoryAllowRuleForm$Outbound,
-  ShadowMCPInventoryAllowRuleForm
+export const ShadowMCPInventoryPolicyBypassForm$outboundSchema: z.ZodMiniType<
+  ShadowMCPInventoryPolicyBypassForm$Outbound,
+  ShadowMCPInventoryPolicyBypassForm
 > = z.pipe(
   z.object({
     policyIds: z.array(z.string()),
@@ -37,12 +37,12 @@ export const ShadowMCPInventoryAllowRuleForm$outboundSchema: z.ZodMiniType<
   }),
 );
 
-export function shadowMCPInventoryAllowRuleFormToJSON(
-  shadowMCPInventoryAllowRuleForm: ShadowMCPInventoryAllowRuleForm,
+export function shadowMCPInventoryPolicyBypassFormToJSON(
+  shadowMCPInventoryPolicyBypassForm: ShadowMCPInventoryPolicyBypassForm,
 ): string {
   return JSON.stringify(
-    ShadowMCPInventoryAllowRuleForm$outboundSchema.parse(
-      shadowMCPInventoryAllowRuleForm,
+    ShadowMCPInventoryPolicyBypassForm$outboundSchema.parse(
+      shadowMCPInventoryPolicyBypassForm,
     ),
   );
 }

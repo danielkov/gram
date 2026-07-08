@@ -31,23 +31,23 @@ import {
   ServiceError$inboundSchema,
 } from "../models/errors/serviceerror.js";
 import {
-  UpsertShadowMCPInventoryAllowRuleRequest,
-  UpsertShadowMCPInventoryAllowRuleRequest$outboundSchema,
-  UpsertShadowMCPInventoryAllowRuleSecurity,
-} from "../models/operations/upsertshadowmcpinventoryallowrule.js";
+  UpsertShadowMCPInventoryPolicyBypassRequest,
+  UpsertShadowMCPInventoryPolicyBypassRequest$outboundSchema,
+  UpsertShadowMCPInventoryPolicyBypassSecurity,
+} from "../models/operations/upsertshadowmcpinventorypolicybypass.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * upsertShadowMCPInventoryAllowRule access
+ * upsertShadowMCPInventoryPolicyBypass access
  *
  * @remarks
  * Create or modify a Shadow MCP URL allow decision for selected blocking policies.
  */
-export function accessUpsertShadowMCPInventoryAllowRule(
+export function accessUpsertShadowMCPInventoryPolicyBypass(
   client: GramCore,
-  request: UpsertShadowMCPInventoryAllowRuleRequest,
-  security?: UpsertShadowMCPInventoryAllowRuleSecurity | undefined,
+  request: UpsertShadowMCPInventoryPolicyBypassRequest,
+  security?: UpsertShadowMCPInventoryPolicyBypassSecurity | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -73,8 +73,8 @@ export function accessUpsertShadowMCPInventoryAllowRule(
 
 async function $do(
   client: GramCore,
-  request: UpsertShadowMCPInventoryAllowRuleRequest,
-  security?: UpsertShadowMCPInventoryAllowRuleSecurity | undefined,
+  request: UpsertShadowMCPInventoryPolicyBypassRequest,
+  security?: UpsertShadowMCPInventoryPolicyBypassSecurity | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -96,18 +96,23 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      z.parse(UpsertShadowMCPInventoryAllowRuleRequest$outboundSchema, value),
+      z.parse(
+        UpsertShadowMCPInventoryPolicyBypassRequest$outboundSchema,
+        value,
+      ),
     "Input validation failed",
   );
   if (!parsed.ok) {
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = encodeJSON("body", payload.ShadowMCPInventoryAllowRuleForm, {
+  const body = encodeJSON("body", payload.ShadowMCPInventoryPolicyBypassForm, {
     explode: true,
   });
 
-  const path = pathToFunc("/rpc/access.shadowMcp.inventory.allowRule.upsert")();
+  const path = pathToFunc(
+    "/rpc/access.shadowMcp.inventory.policyBypass.upsert",
+  )();
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -131,7 +136,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "upsertShadowMCPInventoryAllowRule",
+    operationID: "upsertShadowMCPInventoryPolicyBypass",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,

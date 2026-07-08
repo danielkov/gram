@@ -8,7 +8,7 @@ import {
   UseMutationResult,
 } from "@tanstack/react-query";
 import { GramCore } from "../core.js";
-import { accessDeleteShadowMCPInventoryAllowRule } from "../funcs/accessDeleteShadowMCPInventoryAllowRule.js";
+import { accessDeleteShadowMCPInventoryPolicyBypass } from "../funcs/accessDeleteShadowMCPInventoryPolicyBypass.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
 import { ShadowMCPInventoryURLState } from "../models/components/shadowmcpinventoryurlstate.js";
@@ -24,23 +24,23 @@ import { ResponseValidationError } from "../models/errors/responsevalidationerro
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import { ServiceError } from "../models/errors/serviceerror.js";
 import {
-  DeleteShadowMCPInventoryAllowRuleRequest,
-  DeleteShadowMCPInventoryAllowRuleSecurity,
-} from "../models/operations/deleteshadowmcpinventoryallowrule.js";
+  DeleteShadowMCPInventoryPolicyBypassRequest,
+  DeleteShadowMCPInventoryPolicyBypassSecurity,
+} from "../models/operations/deleteshadowmcpinventorypolicybypass.js";
 import { unwrapAsync } from "../types/fp.js";
 import { useGramContext } from "./_context.js";
 import { MutationHookOptions } from "./_types.js";
 
-export type DeleteShadowMCPInventoryAllowRuleMutationVariables = {
-  request: DeleteShadowMCPInventoryAllowRuleRequest;
-  security?: DeleteShadowMCPInventoryAllowRuleSecurity | undefined;
+export type DeleteShadowMCPInventoryPolicyBypassMutationVariables = {
+  request: DeleteShadowMCPInventoryPolicyBypassRequest;
+  security?: DeleteShadowMCPInventoryPolicyBypassSecurity | undefined;
   options?: RequestOptions;
 };
 
-export type DeleteShadowMCPInventoryAllowRuleMutationData =
+export type DeleteShadowMCPInventoryPolicyBypassMutationData =
   ShadowMCPInventoryURLState;
 
-export type DeleteShadowMCPInventoryAllowRuleMutationError =
+export type DeleteShadowMCPInventoryPolicyBypassMutationError =
   | ServiceError
   | GramError
   | ResponseValidationError
@@ -52,49 +52,49 @@ export type DeleteShadowMCPInventoryAllowRuleMutationError =
   | SDKValidationError;
 
 /**
- * deleteShadowMCPInventoryAllowRule access
+ * deleteShadowMCPInventoryPolicyBypass access
  *
  * @remarks
  * Remove a Shadow MCP URL allow decision.
  */
-export function useDeleteShadowMCPInventoryAllowRuleMutation(
+export function useDeleteShadowMCPInventoryPolicyBypassMutation(
   options?: MutationHookOptions<
-    DeleteShadowMCPInventoryAllowRuleMutationData,
-    DeleteShadowMCPInventoryAllowRuleMutationError,
-    DeleteShadowMCPInventoryAllowRuleMutationVariables
+    DeleteShadowMCPInventoryPolicyBypassMutationData,
+    DeleteShadowMCPInventoryPolicyBypassMutationError,
+    DeleteShadowMCPInventoryPolicyBypassMutationVariables
   >,
 ): UseMutationResult<
-  DeleteShadowMCPInventoryAllowRuleMutationData,
-  DeleteShadowMCPInventoryAllowRuleMutationError,
-  DeleteShadowMCPInventoryAllowRuleMutationVariables
+  DeleteShadowMCPInventoryPolicyBypassMutationData,
+  DeleteShadowMCPInventoryPolicyBypassMutationError,
+  DeleteShadowMCPInventoryPolicyBypassMutationVariables
 > {
   const client = useGramContext();
   return useMutation({
-    ...buildDeleteShadowMCPInventoryAllowRuleMutation(client, options),
+    ...buildDeleteShadowMCPInventoryPolicyBypassMutation(client, options),
     ...options,
   });
 }
 
-export function mutationKeyDeleteShadowMCPInventoryAllowRule(): MutationKey {
-  return ["@gram/client", "access", "deleteShadowMCPInventoryAllowRule"];
+export function mutationKeyDeleteShadowMCPInventoryPolicyBypass(): MutationKey {
+  return ["@gram/client", "access", "deleteShadowMCPInventoryPolicyBypass"];
 }
 
-export function buildDeleteShadowMCPInventoryAllowRuleMutation(
+export function buildDeleteShadowMCPInventoryPolicyBypassMutation(
   client$: GramCore,
   hookOptions?: RequestOptions,
 ): {
   mutationKey: MutationKey;
   mutationFn: (
-    variables: DeleteShadowMCPInventoryAllowRuleMutationVariables,
-  ) => Promise<DeleteShadowMCPInventoryAllowRuleMutationData>;
+    variables: DeleteShadowMCPInventoryPolicyBypassMutationVariables,
+  ) => Promise<DeleteShadowMCPInventoryPolicyBypassMutationData>;
 } {
   return {
-    mutationKey: mutationKeyDeleteShadowMCPInventoryAllowRule(),
-    mutationFn: function deleteShadowMCPInventoryAllowRuleMutationFn({
+    mutationKey: mutationKeyDeleteShadowMCPInventoryPolicyBypass(),
+    mutationFn: function deleteShadowMCPInventoryPolicyBypassMutationFn({
       request,
       security,
       options,
-    }): Promise<DeleteShadowMCPInventoryAllowRuleMutationData> {
+    }): Promise<DeleteShadowMCPInventoryPolicyBypassMutationData> {
       const mergedOptions = {
         ...hookOptions,
         ...options,
@@ -107,7 +107,7 @@ export function buildDeleteShadowMCPInventoryAllowRuleMutation(
           ),
         },
       };
-      return unwrapAsync(accessDeleteShadowMCPInventoryAllowRule(
+      return unwrapAsync(accessDeleteShadowMCPInventoryPolicyBypass(
         client$,
         request,
         security,

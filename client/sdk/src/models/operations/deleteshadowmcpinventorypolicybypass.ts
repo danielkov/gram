@@ -5,11 +5,11 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 
-export type DeleteShadowMCPInventoryAllowRuleSecurity = {
+export type DeleteShadowMCPInventoryPolicyBypassSecurity = {
   sessionHeaderGramSession?: string | undefined;
 };
 
-export type DeleteShadowMCPInventoryAllowRuleRequest = {
+export type DeleteShadowMCPInventoryPolicyBypassRequest = {
   projectId: string;
   serverUrl: string;
   /**
@@ -19,15 +19,15 @@ export type DeleteShadowMCPInventoryAllowRuleRequest = {
 };
 
 /** @internal */
-export type DeleteShadowMCPInventoryAllowRuleSecurity$Outbound = {
+export type DeleteShadowMCPInventoryPolicyBypassSecurity$Outbound = {
   "session_header_Gram-Session"?: string | undefined;
 };
 
 /** @internal */
-export const DeleteShadowMCPInventoryAllowRuleSecurity$outboundSchema:
+export const DeleteShadowMCPInventoryPolicyBypassSecurity$outboundSchema:
   z.ZodMiniType<
-    DeleteShadowMCPInventoryAllowRuleSecurity$Outbound,
-    DeleteShadowMCPInventoryAllowRuleSecurity
+    DeleteShadowMCPInventoryPolicyBypassSecurity$Outbound,
+    DeleteShadowMCPInventoryPolicyBypassSecurity
   > = z.pipe(
     z.object({
       sessionHeaderGramSession: z.optional(z.string()),
@@ -39,29 +39,29 @@ export const DeleteShadowMCPInventoryAllowRuleSecurity$outboundSchema:
     }),
   );
 
-export function deleteShadowMCPInventoryAllowRuleSecurityToJSON(
-  deleteShadowMCPInventoryAllowRuleSecurity:
-    DeleteShadowMCPInventoryAllowRuleSecurity,
+export function deleteShadowMCPInventoryPolicyBypassSecurityToJSON(
+  deleteShadowMCPInventoryPolicyBypassSecurity:
+    DeleteShadowMCPInventoryPolicyBypassSecurity,
 ): string {
   return JSON.stringify(
-    DeleteShadowMCPInventoryAllowRuleSecurity$outboundSchema.parse(
-      deleteShadowMCPInventoryAllowRuleSecurity,
+    DeleteShadowMCPInventoryPolicyBypassSecurity$outboundSchema.parse(
+      deleteShadowMCPInventoryPolicyBypassSecurity,
     ),
   );
 }
 
 /** @internal */
-export type DeleteShadowMCPInventoryAllowRuleRequest$Outbound = {
+export type DeleteShadowMCPInventoryPolicyBypassRequest$Outbound = {
   project_id: string;
   server_url: string;
   "Gram-Session"?: string | undefined;
 };
 
 /** @internal */
-export const DeleteShadowMCPInventoryAllowRuleRequest$outboundSchema:
+export const DeleteShadowMCPInventoryPolicyBypassRequest$outboundSchema:
   z.ZodMiniType<
-    DeleteShadowMCPInventoryAllowRuleRequest$Outbound,
-    DeleteShadowMCPInventoryAllowRuleRequest
+    DeleteShadowMCPInventoryPolicyBypassRequest$Outbound,
+    DeleteShadowMCPInventoryPolicyBypassRequest
   > = z.pipe(
     z.object({
       projectId: z.string(),
@@ -77,13 +77,13 @@ export const DeleteShadowMCPInventoryAllowRuleRequest$outboundSchema:
     }),
   );
 
-export function deleteShadowMCPInventoryAllowRuleRequestToJSON(
-  deleteShadowMCPInventoryAllowRuleRequest:
-    DeleteShadowMCPInventoryAllowRuleRequest,
+export function deleteShadowMCPInventoryPolicyBypassRequestToJSON(
+  deleteShadowMCPInventoryPolicyBypassRequest:
+    DeleteShadowMCPInventoryPolicyBypassRequest,
 ): string {
   return JSON.stringify(
-    DeleteShadowMCPInventoryAllowRuleRequest$outboundSchema.parse(
-      deleteShadowMCPInventoryAllowRuleRequest,
+    DeleteShadowMCPInventoryPolicyBypassRequest$outboundSchema.parse(
+      deleteShadowMCPInventoryPolicyBypassRequest,
     ),
   );
 }

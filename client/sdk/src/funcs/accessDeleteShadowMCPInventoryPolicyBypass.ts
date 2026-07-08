@@ -31,23 +31,23 @@ import {
   ServiceError$inboundSchema,
 } from "../models/errors/serviceerror.js";
 import {
-  DeleteShadowMCPInventoryAllowRuleRequest,
-  DeleteShadowMCPInventoryAllowRuleRequest$outboundSchema,
-  DeleteShadowMCPInventoryAllowRuleSecurity,
-} from "../models/operations/deleteshadowmcpinventoryallowrule.js";
+  DeleteShadowMCPInventoryPolicyBypassRequest,
+  DeleteShadowMCPInventoryPolicyBypassRequest$outboundSchema,
+  DeleteShadowMCPInventoryPolicyBypassSecurity,
+} from "../models/operations/deleteshadowmcpinventorypolicybypass.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * deleteShadowMCPInventoryAllowRule access
+ * deleteShadowMCPInventoryPolicyBypass access
  *
  * @remarks
  * Remove a Shadow MCP URL allow decision.
  */
-export function accessDeleteShadowMCPInventoryAllowRule(
+export function accessDeleteShadowMCPInventoryPolicyBypass(
   client: GramCore,
-  request: DeleteShadowMCPInventoryAllowRuleRequest,
-  security?: DeleteShadowMCPInventoryAllowRuleSecurity | undefined,
+  request: DeleteShadowMCPInventoryPolicyBypassRequest,
+  security?: DeleteShadowMCPInventoryPolicyBypassSecurity | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -73,8 +73,8 @@ export function accessDeleteShadowMCPInventoryAllowRule(
 
 async function $do(
   client: GramCore,
-  request: DeleteShadowMCPInventoryAllowRuleRequest,
-  security?: DeleteShadowMCPInventoryAllowRuleSecurity | undefined,
+  request: DeleteShadowMCPInventoryPolicyBypassRequest,
+  security?: DeleteShadowMCPInventoryPolicyBypassSecurity | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -96,7 +96,10 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      z.parse(DeleteShadowMCPInventoryAllowRuleRequest$outboundSchema, value),
+      z.parse(
+        DeleteShadowMCPInventoryPolicyBypassRequest$outboundSchema,
+        value,
+      ),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -105,7 +108,9 @@ async function $do(
   const payload = parsed.value;
   const body = null;
 
-  const path = pathToFunc("/rpc/access.shadowMcp.inventory.allowRule.delete")();
+  const path = pathToFunc(
+    "/rpc/access.shadowMcp.inventory.policyBypass.delete",
+  )();
 
   const query = encodeFormQuery({
     "project_id": payload.project_id,
@@ -133,7 +138,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "deleteShadowMCPInventoryAllowRule",
+    operationID: "deleteShadowMCPInventoryPolicyBypass",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
