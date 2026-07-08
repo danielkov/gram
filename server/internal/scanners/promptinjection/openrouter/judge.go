@@ -22,7 +22,7 @@ import (
 	"github.com/speakeasy-api/gram/server/internal/judgemessage"
 	"github.com/speakeasy-api/gram/server/internal/o11y"
 	"github.com/speakeasy-api/gram/server/internal/ratelimit"
-	"github.com/speakeasy-api/gram/server/internal/riskjudge"
+	ljopenrouter "github.com/speakeasy-api/gram/server/internal/scanners/llmjudge/openrouter"
 	"github.com/speakeasy-api/gram/server/internal/scanners/promptinjection"
 	gramopenrouter "github.com/speakeasy-api/gram/server/internal/thirdparty/openrouter"
 )
@@ -224,12 +224,12 @@ func (c *Engine) classifyOne(ctx context.Context, req promptinjection.Request, m
 }
 
 // judgePayload is the user turn: the captured event rendered as a structured
-// "message" object (produced_by, tool, body_kind, body / tool_calls) — the same
-// shape riskjudge feeds its policy judge, reused here. Structured JSON means a
+// "message" object (produced_by, tool, body_kind, body / tool_calls), matching
+// the policy judge payload shape. Structured JSON means a
 // hostile body can never spoof a field or instruction line: it is always a
 // quoted value in a known field the system prompt tells the judge to evaluate.
 type judgePayload struct {
-	Message riskjudge.MessagePayload `json:"message"`
+	Message ljopenrouter.MessagePayload `json:"message"`
 }
 
 // judgeVerdict is the judge's structured-output response: the model's call plus
@@ -241,7 +241,7 @@ type judgeVerdict struct {
 }
 
 func (c *Engine) call(ctx context.Context, req promptinjection.Request, msg judgemessage.Message) (judgeVerdict, error) {
-	payload, err := json.Marshal(judgePayload{Message: riskjudge.RenderMessage(msg)})
+	payload, err := json.Marshal(judgePayload{Message: ljopenrouter.RenderMessage(msg)})
 	if err != nil {
 		// Unreachable: the payload is strings, bools, and slices. Fall back to the
 		// raw body so a marshaling regression can't silently drop the event.

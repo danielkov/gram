@@ -1,11 +1,11 @@
-package risk_analysis
+package llmjudge
 
 import "testing"
 
-func TestParseJudgeConfigTrimsWhitespaceModel(t *testing.T) {
+func TestParseConfigTrimsWhitespaceModel(t *testing.T) {
 	t.Parallel()
 
-	cfg := ParseJudgeConfig([]byte(`{"model":"   ","fail_open":false}`))
+	cfg := ParseConfig([]byte(`{"model":"   ","fail_open":false}`))
 
 	if cfg.Model != "" {
 		t.Fatalf("Model = %q, want empty default model", cfg.Model)
