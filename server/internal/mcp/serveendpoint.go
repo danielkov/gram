@@ -131,6 +131,16 @@ func (s *Service) serveResolvedMCPEndpoint(
 		if err != nil {
 			return err
 		}
+		protectedResourceURL, perr := resolvedEndpoint.ProtectedResourceURL(s.BaseURLForRequest(r))
+		if perr != nil {
+			return oops.E(oops.CodeUnexpected, perr, "build protected-resource URL").LogError(ctx, logger)
+		}
+		// Re-auth points at this endpoint's resource metadata for both explicit
+		// and implicit gating: prepareProxyBackendContext challenges an
+		// unauthenticated implicit request with it, and the proxy rewrites an
+		// upstream 401/403 to it (the upstream's own challenge would misdirect
+		// re-auth at the upstream's AS).
+		challengeURL = protectedResourceURL
 		if issuerGated {
 			// Explicit issuer: mandatory gate, no identity-auth fallback.
 			newCtx, tokens, err := s.ApplyIssuerGate(ctx, w, httpheaders.AuthorizationBearerToken(r), s.BaseURLForRequest(r), resolvedEndpoint)
@@ -142,11 +152,6 @@ func (s *Service) serveResolvedMCPEndpoint(
 			upstreamTokens = tokens
 			gateAuthed = true
 		} else {
-			protectedResourceURL, perr := resolvedEndpoint.ProtectedResourceURL(s.BaseURLForRequest(r))
-			if perr != nil {
-				return oops.E(oops.CodeUnexpected, perr, "build protected-resource URL").LogError(ctx, logger)
-			}
-			challengeURL = protectedResourceURL
 			newCtx, tokens, ok, gerr := s.tryIssuerGate(ctx, httpheaders.AuthorizationBearerToken(r), resolvedEndpoint)
 			switch {
 			case errors.Is(gerr, remotesessions.ErrNoValidToken):
@@ -406,6 +411,10 @@ func (s *Service) serveRemoteBackend(
 		return err
 	}
 
+	// Rewrite an upstream 401/403 relayed by the proxy to this endpoint's
+	// resource metadata so gated clients re-auth here, not at the upstream AS.
+	wwwAuthenticate := proxyChallengeHeader(challengeURL)
+
 	server, err := remotemcprepo.New(s.db).GetServerByID(ctx, remotemcprepo.GetServerByIDParams{
 		ID:        mcpServer.RemoteMcpServerID.UUID,
 		ProjectID: endpoint.ProjectID,
@@ -426,7 +435,7 @@ func (s *Service) serveRemoteBackend(
 		return oops.E(oops.CodeUnexpected, nil, "remote MCP proxy manager is unavailable").LogError(ctx, logger)
 	}
 
-	p := s.remoteProxyManager.Build(logger, &server, mcpServer.ID.String(), headers, mcpServer.Visibility, endpoint.ProjectID.String(), upstreamAuth)
+	p := s.remoteProxyManager.Build(logger, &server, mcpServer.ID.String(), headers, mcpServer.Visibility, endpoint.ProjectID.String(), upstreamAuth, wwwAuthenticate)
 
 	return serveProxyBackend(w, r.WithContext(ctx), p)
 }
@@ -482,7 +491,10 @@ func (s *Service) serveTunneledBackend(
 		return err
 	}
 
-	p, err := s.tunnelManager.buildProxy(ctx, r, logger, endpoint, mcpServer, upstreamAuth)
+	// Rewrite an upstream 401/403 relayed by the proxy to this endpoint's
+	// resource metadata so gated clients re-auth here, not at the upstream AS.
+	wwwAuthenticate := proxyChallengeHeader(challengeURL)
+	p, err := s.tunnelManager.buildProxy(ctx, r, logger, endpoint, mcpServer, upstreamAuth, wwwAuthenticate)
 	if err != nil {
 		return err
 	}
