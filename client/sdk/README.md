@@ -152,7 +152,10 @@ run();
 * [listShadowMCPApprovalRequests](docs/sdks/access/README.md#listshadowmcpapprovalrequests) - listShadowMCPApprovalRequests access
 * [listShadowMCPAccessRules](docs/sdks/access/README.md#listshadowmcpaccessrules) - listShadowMCPAccessRules access
 * [resolveChallenge](docs/sdks/access/README.md#resolvechallenge) - resolveChallenge access
+* [deleteShadowMCPInventoryAllowRule](docs/sdks/access/README.md#deleteshadowmcpinventoryallowrule) - deleteShadowMCPInventoryAllowRule access
+* [upsertShadowMCPInventoryAllowRule](docs/sdks/access/README.md#upsertshadowmcpinventoryallowrule) - upsertShadowMCPInventoryAllowRule access
 * [listShadowMCPInventory](docs/sdks/access/README.md#listshadowmcpinventory) - listShadowMCPInventory access
+* [resolveShadowMCPInventoryRequest](docs/sdks/access/README.md#resolveshadowmcpinventoryrequest) - resolveShadowMCPInventoryRequest access
 * [listShadowMCPInventoryUsers](docs/sdks/access/README.md#listshadowmcpinventoryusers) - listShadowMCPInventoryUsers access
 * [updateMemberRoles](docs/sdks/access/README.md#updatememberroles) - updateMemberRoles access
 * [updateRole](docs/sdks/access/README.md#updaterole) - updateRole access
@@ -730,6 +733,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`accessCreateShadowMCPApprovalRequest`](docs/sdks/access/README.md#createshadowmcpapprovalrequest) - createShadowMCPApprovalRequest access
 - [`accessDeleteRole`](docs/sdks/access/README.md#deleterole) - deleteRole access
 - [`accessDeleteShadowMCPAccessRule`](docs/sdks/access/README.md#deleteshadowmcpaccessrule) - deleteShadowMCPAccessRule access
+- [`accessDeleteShadowMCPInventoryAllowRule`](docs/sdks/access/README.md#deleteshadowmcpinventoryallowrule) - deleteShadowMCPInventoryAllowRule access
 - [`accessDenyShadowMCPApprovalRequest`](docs/sdks/access/README.md#denyshadowmcpapprovalrequest) - denyShadowMCPApprovalRequest access
 - [`accessDisableRBAC`](docs/sdks/access/README.md#disablerbac) - disableRBAC access
 - [`accessEnableRBAC`](docs/sdks/access/README.md#enablerbac) - enableRBAC access
@@ -746,9 +750,11 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`accessListShadowMCPInventory`](docs/sdks/access/README.md#listshadowmcpinventory) - listShadowMCPInventory access
 - [`accessListShadowMCPInventoryUsers`](docs/sdks/access/README.md#listshadowmcpinventoryusers) - listShadowMCPInventoryUsers access
 - [`accessResolveChallenge`](docs/sdks/access/README.md#resolvechallenge) - resolveChallenge access
+- [`accessResolveShadowMCPInventoryRequest`](docs/sdks/access/README.md#resolveshadowmcpinventoryrequest) - resolveShadowMCPInventoryRequest access
 - [`accessUpdateMemberRoles`](docs/sdks/access/README.md#updatememberroles) - updateMemberRoles access
 - [`accessUpdateRole`](docs/sdks/access/README.md#updaterole) - updateRole access
 - [`accessUpdateShadowMCPAccessRule`](docs/sdks/access/README.md#updateshadowmcpaccessrule) - updateShadowMCPAccessRule access
+- [`accessUpsertShadowMCPInventoryAllowRule`](docs/sdks/access/README.md#upsertshadowmcpinventoryallowrule) - upsertShadowMCPInventoryAllowRule access
 - [`adminRemoteSessionsCreateGlobalClient`](docs/sdks/adminremotesessions/README.md#createglobalclient) - createGlobalClient adminRemoteSessions
 - [`adminRemoteSessionsCreateGlobalIssuer`](docs/sdks/adminremotesessions/README.md#createglobalissuer) - createGlobalIssuer adminRemoteSessions
 - [`adminRemoteSessionsDeleteGlobalClient`](docs/sdks/adminremotesessions/README.md#deleteglobalclient) - deleteGlobalClient adminRemoteSessions
@@ -1224,6 +1230,7 @@ To learn about this feature and how to get started, check
 - [`useDeleteRemoteSessionIssuerMutation`](docs/sdks/remotesessionissuers/README.md#delete) - deleteRemoteSessionIssuer remoteSessionIssuers
 - [`useDeleteRoleMutation`](docs/sdks/access/README.md#deleterole) - deleteRole access
 - [`useDeleteShadowMCPAccessRuleMutation`](docs/sdks/access/README.md#deleteshadowmcpaccessrule) - deleteShadowMCPAccessRule access
+- [`useDeleteShadowMCPInventoryAllowRuleMutation`](docs/sdks/access/README.md#deleteshadowmcpinventoryallowrule) - deleteShadowMCPInventoryAllowRule access
 - [`useDeleteSourceEnvironmentLinkMutation`](docs/sdks/environments/README.md#deletesourcelink) - deleteSourceEnvironmentLink environments
 - [`useDeleteTemplateMutation`](docs/sdks/templates/README.md#delete) - deleteTemplate templates
 - [`useDeleteToolsetEnvironmentLinkMutation`](docs/sdks/environments/README.md#deletetoolsetlink) - deleteToolsetEnvironmentLink environments
@@ -1374,6 +1381,7 @@ To learn about this feature and how to get started, check
 - [`useRenderTemplate`](docs/sdks/templates/README.md#render) - renderTemplate templates
 - [`useRenderTemplateByID`](docs/sdks/templates/README.md#renderbyid) - renderTemplateByID templates
 - [`useResolveChallengeMutation`](docs/sdks/access/README.md#resolvechallenge) - resolveChallenge access
+- [`useResolveShadowMCPInventoryRequestMutation`](docs/sdks/access/README.md#resolveshadowmcpinventoryrequest) - resolveShadowMCPInventoryRequest access
 - [`useResumeTriggerMutation`](docs/sdks/triggers/README.md#resume) - resumeTriggerInstance triggers
 - [`useRevokeAllOrganizationRemoteSessionClientSessionsMutation`](docs/sdks/organizationremotesessions/README.md#revokeall) - revokeAllClientSessions organizationRemoteSessions
 - [`useRevokeAPIKeyMutation`](docs/sdks/keys/README.md#revokebyid) - revokeKey keys
@@ -1499,6 +1507,7 @@ To learn about this feature and how to get started, check
 - [`useUpsertAllowedOriginMutation`](docs/sdks/projects/README.md#upsertallowedorigin) - upsertAllowedOrigin projects
 - [`useUpsertGlobalVariationMutation`](docs/sdks/variations/README.md#upsertglobal) - upsertGlobal variations
 - [`useUpsertOtelForwardingConfigMutation`](docs/sdks/otelforwarding/README.md#upsertconfig) - upsertConfig otelForwarding
+- [`useUpsertShadowMCPInventoryAllowRuleMutation`](docs/sdks/access/README.md#upsertshadowmcpinventoryallowrule) - upsertShadowMCPInventoryAllowRule access
 - [`useUserSessionClient`](docs/sdks/usersessionclients/README.md#get) - getUserSessionClient userSessionClients
 - [`useUserSessionClients`](docs/sdks/usersessionclients/README.md#list) - listUserSessionClients userSessionClients
 - [`useUserSessionConsents`](docs/sdks/usersessionconsents/README.md#list) - listUserSessionConsents userSessionConsents

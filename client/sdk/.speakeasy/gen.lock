@@ -502,6 +502,7 @@ trackedFiles:
   docs/models/components/resolvechallengeform.md: {}
   docs/models/components/resolvechallengeformresolutiontype.md: {}
   docs/models/components/resolvechallengesresult.md: {}
+  docs/models/components/resolveshadowmcpinventoryrequestform.md: {}
   docs/models/components/resource.md: {}
   docs/models/components/resourceentry.md: {}
   docs/models/components/resourceentrytype.md: {}
@@ -604,8 +605,10 @@ trackedFiles:
   docs/models/components/shadowmcpaccessrulematchbreadth.md: {}
   docs/models/components/shadowmcpapprovaldecisionresult.md: {}
   docs/models/components/shadowmcpapprovalrequest.md: {}
+  docs/models/components/shadowmcpinventoryallowruleform.md: {}
   docs/models/components/shadowmcpinventoryrequestsummary.md: {}
   docs/models/components/shadowmcpinventoryserver.md: {}
+  docs/models/components/shadowmcpinventoryurlstate.md: {}
   docs/models/components/shadowmcpinventoryuser.md: {}
   docs/models/components/skillbreakdownrow.md: {}
   docs/models/components/skillsummary.md: {}
@@ -1052,6 +1055,8 @@ trackedFiles:
   docs/models/operations/deleteservernameoverridesecurityoption2.md: {}
   docs/models/operations/deleteshadowmcpaccessrulerequest.md: {}
   docs/models/operations/deleteshadowmcpaccessrulesecurity.md: {}
+  docs/models/operations/deleteshadowmcpinventoryallowrulerequest.md: {}
+  docs/models/operations/deleteshadowmcpinventoryallowrulesecurity.md: {}
   docs/models/operations/deletesourceenvironmentlinkrequest.md: {}
   docs/models/operations/deletesourceenvironmentlinksecurity.md: {}
   docs/models/operations/deletetemplaterequest.md: {}
@@ -1674,6 +1679,8 @@ trackedFiles:
   docs/models/operations/rendertemplatesecurityoption3.md: {}
   docs/models/operations/resolvechallengerequest.md: {}
   docs/models/operations/resolvechallengesecurity.md: {}
+  docs/models/operations/resolveshadowmcpinventoryrequestrequest.md: {}
+  docs/models/operations/resolveshadowmcpinventoryrequestsecurity.md: {}
   docs/models/operations/resumetriggerinstancerequest.md: {}
   docs/models/operations/resumetriggerinstancesecurity.md: {}
   docs/models/operations/revokeallorganizationremotesessionclientsessionsrequest.md: {}
@@ -1940,6 +1947,8 @@ trackedFiles:
   docs/models/operations/upsertservernameoverridesecurity.md: {}
   docs/models/operations/upsertservernameoverridesecurityoption1.md: {}
   docs/models/operations/upsertservernameoverridesecurityoption2.md: {}
+  docs/models/operations/upsertshadowmcpinventoryallowrulerequest.md: {}
+  docs/models/operations/upsertshadowmcpinventoryallowrulesecurity.md: {}
   docs/models/operations/validateapikeyrequest.md: {}
   docs/models/operations/validateapikeysecurity.md: {}
   docs/models/operations/verifyonboardinghookssetuprequest.md: {}
@@ -2027,6 +2036,7 @@ trackedFiles:
   src/funcs/accessCreateShadowMCPApprovalRequest.ts: {}
   src/funcs/accessDeleteRole.ts: {}
   src/funcs/accessDeleteShadowMCPAccessRule.ts: {}
+  src/funcs/accessDeleteShadowMCPInventoryAllowRule.ts: {}
   src/funcs/accessDenyShadowMCPApprovalRequest.ts: {}
   src/funcs/accessDisableRBAC.ts: {}
   src/funcs/accessEnableRBAC.ts: {}
@@ -2043,9 +2053,11 @@ trackedFiles:
   src/funcs/accessListShadowMCPInventory.ts: {}
   src/funcs/accessListShadowMCPInventoryUsers.ts: {}
   src/funcs/accessResolveChallenge.ts: {}
+  src/funcs/accessResolveShadowMCPInventoryRequest.ts: {}
   src/funcs/accessUpdateMemberRoles.ts: {}
   src/funcs/accessUpdateRole.ts: {}
   src/funcs/accessUpdateShadowMCPAccessRule.ts: {}
+  src/funcs/accessUpsertShadowMCPInventoryAllowRule.ts: {}
   src/funcs/adminRemoteSessionsCreateGlobalClient.ts: {}
   src/funcs/adminRemoteSessionsCreateGlobalIssuer.ts: {}
   src/funcs/adminRemoteSessionsDeleteGlobalClient.ts: {}
@@ -2805,6 +2817,7 @@ trackedFiles:
   src/models/components/rendertemplateresult.ts: {}
   src/models/components/resolvechallengeform.ts: {}
   src/models/components/resolvechallengesresult.ts: {}
+  src/models/components/resolveshadowmcpinventoryrequestform.ts: {}
   src/models/components/resource.ts: {}
   src/models/components/resourceentry.ts: {}
   src/models/components/responsefilter.ts: {}
@@ -2881,8 +2894,10 @@ trackedFiles:
   src/models/components/shadowmcpaccessrule.ts: {}
   src/models/components/shadowmcpapprovaldecisionresult.ts: {}
   src/models/components/shadowmcpapprovalrequest.ts: {}
+  src/models/components/shadowmcpinventoryallowruleform.ts: {}
   src/models/components/shadowmcpinventoryrequestsummary.ts: {}
   src/models/components/shadowmcpinventoryserver.ts: {}
+  src/models/components/shadowmcpinventoryurlstate.ts: {}
   src/models/components/shadowmcpinventoryuser.ts: {}
   src/models/components/skillbreakdownrow.ts: {}
   src/models/components/skillsummary.ts: {}
@@ -3100,6 +3115,7 @@ trackedFiles:
   src/models/operations/deleterole.ts: {}
   src/models/operations/deleteservernameoverride.ts: {}
   src/models/operations/deleteshadowmcpaccessrule.ts: {}
+  src/models/operations/deleteshadowmcpinventoryallowrule.ts: {}
   src/models/operations/deletesourceenvironmentlink.ts: {}
   src/models/operations/deletetemplate.ts: {}
   src/models/operations/deletetoolset.ts: {}
@@ -3301,6 +3317,7 @@ trackedFiles:
   src/models/operations/rendertemplate.ts: {}
   src/models/operations/rendertemplatebyid.ts: {}
   src/models/operations/resolvechallenge.ts: {}
+  src/models/operations/resolveshadowmcpinventoryrequest.ts: {}
   src/models/operations/resumetriggerinstance.ts: {}
   src/models/operations/revokeallorganizationremotesessionclientsessions.ts: {}
   src/models/operations/revokeapikey.ts: {}
@@ -3386,6 +3403,7 @@ trackedFiles:
   src/models/operations/upsertglobalvariation.ts: {}
   src/models/operations/upsertotelforwardingconfig.ts: {}
   src/models/operations/upsertservernameoverride.ts: {}
+  src/models/operations/upsertshadowmcpinventoryallowrule.ts: {}
   src/models/operations/validateapikey.ts: {}
   src/models/operations/verifyonboardinghookssetup.ts: {}
   src/models/operations/verifyremotemcpurl.ts: {}
@@ -3499,6 +3517,7 @@ trackedFiles:
   src/react-query/deleteRemoteSessionIssuer.ts: {}
   src/react-query/deleteRole.ts: {}
   src/react-query/deleteShadowMCPAccessRule.ts: {}
+  src/react-query/deleteShadowMCPInventoryAllowRule.ts: {}
   src/react-query/deleteSourceEnvironmentLink.ts: {}
   src/react-query/deleteTemplate.ts: {}
   src/react-query/deleteToolset.ts: {}
@@ -3754,6 +3773,7 @@ trackedFiles:
   src/react-query/renderTemplateByID.core.ts: {}
   src/react-query/renderTemplateByID.ts: {}
   src/react-query/resolveChallenge.ts: {}
+  src/react-query/resolveShadowMCPInventoryRequest.ts: {}
   src/react-query/resumeTrigger.ts: {}
   src/react-query/revokeAPIKey.ts: {}
   src/react-query/revokeAllOrganizationRemoteSessionClientSessions.ts: {}
@@ -3922,6 +3942,7 @@ trackedFiles:
   src/react-query/upsertAllowedOrigin.ts: {}
   src/react-query/upsertGlobalVariation.ts: {}
   src/react-query/upsertOtelForwardingConfig.ts: {}
+  src/react-query/upsertShadowMCPInventoryAllowRule.ts: {}
   src/react-query/userSessionClient.core.ts: {}
   src/react-query/userSessionClient.ts: {}
   src/react-query/userSessionClients.core.ts: {}
@@ -5016,6 +5037,19 @@ examples:
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
         "500":
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
+  deleteShadowMCPInventoryAllowRule:
+    speakeasy-default-delete-shadow-MCP-inventory-allow-rule:
+      parameters:
+        query:
+          project_id: "d789e575-c660-4deb-97f4-ca4e116f327f"
+          server_url: "https://variable-crest.org"
+      responses:
+        "200":
+          application/json: {"access": "<value>", "allowed_policy_ids": ["<value 1>", "<value 2>", "<value 3>"], "request_count": 550389}
+        "400":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": false}
+        "500":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": false}
   deleteSlackApp:
     speakeasy-default-delete-slack-app:
       parameters:
@@ -7173,6 +7207,17 @@ examples:
           application/json: {"fault": true, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": true}
         "500":
           application/json: {"fault": true, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": true}
+  resolveShadowMCPInventoryRequest:
+    speakeasy-default-resolve-shadow-MCP-inventory-request:
+      requestBody:
+        application/json: {"decision": "<value>", "project_id": "15f38bdf-2293-4558-8035-bfdb3d2efbe1", "server_url": "https://concerned-bug.name/"}
+      responses:
+        "200":
+          application/json: {"access": "<value>", "allowed_policy_ids": ["<value 1>"], "request_count": 139543}
+        "400":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": true}
+        "500":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": true}
   resumeTriggerInstance:
     speakeasy-default-resume-trigger-instance:
       parameters:
@@ -8152,6 +8197,17 @@ examples:
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
         "500":
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
+  upsertShadowMCPInventoryAllowRule:
+    speakeasy-default-upsert-shadow-MCP-inventory-allow-rule:
+      requestBody:
+        application/json: {"policy_ids": [], "project_id": "1b5c261e-e4f3-4882-a040-80bab0f94a25", "server_url": "https://meager-pleasure.biz/"}
+      responses:
+        "200":
+          application/json: {"access": "<value>", "allowed_policy_ids": [], "request_count": 18388}
+        "400":
+          application/json: {"fault": true, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
+        "500":
+          application/json: {"fault": true, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
   validateAPIKey:
     speakeasy-default-validate-API-key:
       responses:
