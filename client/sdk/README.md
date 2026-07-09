@@ -152,6 +152,7 @@ run();
 * [listShadowMCPApprovalRequests](docs/sdks/access/README.md#listshadowmcpapprovalrequests) - listShadowMCPApprovalRequests access
 * [listShadowMCPAccessRules](docs/sdks/access/README.md#listshadowmcpaccessrules) - listShadowMCPAccessRules access
 * [resolveChallenge](docs/sdks/access/README.md#resolvechallenge) - resolveChallenge access
+* [getShadowMCPInventoryServer](docs/sdks/access/README.md#getshadowmcpinventoryserver) - getShadowMCPInventoryServer access
 * [listShadowMCPInventory](docs/sdks/access/README.md#listshadowmcpinventory) - listShadowMCPInventory access
 * [deleteShadowMCPInventoryPolicyBypass](docs/sdks/access/README.md#deleteshadowmcpinventorypolicybypass) - deleteShadowMCPInventoryPolicyBypass access
 * [upsertShadowMCPInventoryPolicyBypass](docs/sdks/access/README.md#upsertshadowmcpinventorypolicybypass) - upsertShadowMCPInventoryPolicyBypass access
@@ -739,6 +740,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`accessEnableRBAC`](docs/sdks/access/README.md#enablerbac) - enableRBAC access
 - [`accessGetRBACStatus`](docs/sdks/access/README.md#getrbacstatus) - getRBACStatus access
 - [`accessGetRole`](docs/sdks/access/README.md#getrole) - getRole access
+- [`accessGetShadowMCPInventoryServer`](docs/sdks/access/README.md#getshadowmcpinventoryserver) - getShadowMCPInventoryServer access
 - [`accessListChallengeBuckets`](docs/sdks/access/README.md#listchallengebuckets) - listChallengeBuckets access
 - [`accessListChallenges`](docs/sdks/access/README.md#listchallenges) - listChallenges access
 - [`accessListGrants`](docs/sdks/access/README.md#listgrants) - listGrants access
@@ -1458,6 +1460,7 @@ To learn about this feature and how to get started, check
 - [`useShadowMCPAccessRules`](docs/sdks/access/README.md#listshadowmcpaccessrules) - listShadowMCPAccessRules access
 - [`useShadowMCPApprovalRequests`](docs/sdks/access/README.md#listshadowmcpapprovalrequests) - listShadowMCPApprovalRequests access
 - [`useShadowMCPInventory`](docs/sdks/access/README.md#listshadowmcpinventory) - listShadowMCPInventory access
+- [`useShadowMCPInventoryServer`](docs/sdks/access/README.md#getshadowmcpinventoryserver) - getShadowMCPInventoryServer access
 - [`useShadowMCPInventoryUsers`](docs/sdks/access/README.md#listshadowmcpinventoryusers) - listShadowMCPInventoryUsers access
 - [`useSwitchScopesMutation`](docs/sdks/auth/README.md#switchscopes) - switchScopes auth
 - [`useTelemetryCaptureEventMutation`](docs/sdks/telemetry/README.md#captureevent) - captureEvent telemetry

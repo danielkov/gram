@@ -82,6 +82,11 @@ func ListShadowMCPInventoryAccessPath() string {
 	return "/rpc/access.shadowMcp.inventory.list"
 }
 
+// GetShadowMCPInventoryServerAccessPath returns the URL path to the access service getShadowMCPInventoryServer HTTP endpoint.
+func GetShadowMCPInventoryServerAccessPath() string {
+	return "/rpc/access.shadowMcp.inventory.get"
+}
+
 // ListShadowMCPInventoryUsersAccessPath returns the URL path to the access service listShadowMCPInventoryUsers HTTP endpoint.
 func ListShadowMCPInventoryUsersAccessPath() string {
 	return "/rpc/access.shadowMcp.inventory.users.list"
