@@ -241,6 +241,71 @@ func TestUpdateServer_PreserveExistingSecretValue(t *testing.T) {
 	require.Equal(t, "***", *updated.Headers[0].Value)
 }
 
+func TestUpdateServer_EnvironmentSourcedHeader(t *testing.T) {
+	t.Parallel()
+
+	ctx, ti := newTestService(t)
+
+	created, err := ti.service.CreateServer(ctx, &gen.CreateServerPayload{
+		SessionToken:     nil,
+		ProjectSlugInput: nil,
+		URL:              "https://mcp.example.com",
+		TransportType:    "streamable-http",
+		Headers:          []*gen.HeaderInput{},
+	})
+	require.NoError(t, err)
+
+	updated, err := ti.service.UpdateServer(ctx, &gen.UpdateServerPayload{
+		SessionToken:     nil,
+		ProjectSlugInput: nil,
+		ID:               created.ID,
+		Headers: []*gen.HeaderInput{
+			{
+				Name:  "Authorization",
+				Value: new(""),
+			},
+		},
+	})
+	require.NoError(t, err)
+	require.Len(t, updated.Headers, 1)
+	require.Equal(t, "Authorization", updated.Headers[0].Name)
+	require.NotNil(t, updated.Headers[0].Value)
+	require.Equal(t, "", *updated.Headers[0].Value)
+	require.Nil(t, updated.Headers[0].ValueFromRequestHeader)
+}
+
+func TestUpdateServer_EnvironmentSourcedHeaderOmittedValue(t *testing.T) {
+	t.Parallel()
+
+	ctx, ti := newTestService(t)
+
+	created, err := ti.service.CreateServer(ctx, &gen.CreateServerPayload{
+		SessionToken:     nil,
+		ProjectSlugInput: nil,
+		URL:              "https://mcp.example.com",
+		TransportType:    "streamable-http",
+		Headers:          []*gen.HeaderInput{},
+	})
+	require.NoError(t, err)
+
+	// JSON clients often omit empty-string fields; env-sourced headers must still work.
+	updated, err := ti.service.UpdateServer(ctx, &gen.UpdateServerPayload{
+		SessionToken:     nil,
+		ProjectSlugInput: nil,
+		ID:               created.ID,
+		Headers: []*gen.HeaderInput{
+			{
+				Name: "TEST",
+			},
+		},
+	})
+	require.NoError(t, err)
+	require.Len(t, updated.Headers, 1)
+	require.Equal(t, "TEST", updated.Headers[0].Name)
+	require.NotNil(t, updated.Headers[0].Value)
+	require.Equal(t, "", *updated.Headers[0].Value)
+}
+
 func TestUpdateServer_NewSecretHeaderWithoutValueReturnsError(t *testing.T) {
 	t.Parallel()
 

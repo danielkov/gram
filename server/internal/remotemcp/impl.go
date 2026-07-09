@@ -161,7 +161,7 @@ func (s *Service) CreateServer(ctx context.Context, payload *gen.CreateServerPay
 			Description:            conv.PtrToPGText(h.Description),
 			IsRequired:             conv.PtrValOr(h.IsRequired, false),
 			IsSecret:               conv.PtrValOr(h.IsSecret, false),
-			Value:                  conv.PtrToPGTextEmpty(h.Value),
+			Value:                  headerStaticValuePGText(h),
 			ValueFromRequestHeader: conv.PtrToPGTextEmpty(h.ValueFromRequestHeader),
 		})
 		if err != nil {
@@ -405,7 +405,7 @@ func (s *Service) UpdateServer(ctx context.Context, payload *gen.UpdateServerPay
 		// Upsert all desired headers
 		for _, h := range payload.Headers {
 			isSecret := conv.PtrValOr(h.IsSecret, false)
-			value := conv.PtrToPGTextEmpty(h.Value)
+			value := headerStaticValuePGText(h)
 
 			// When value is omitted for an existing secret header, preserve the
 			// stored encrypted value by passing it directly to the repo (bypassing
@@ -599,24 +599,52 @@ func validateURL(ctx context.Context, policy *guardian.Policy, rawURL string) er
 	return nil
 }
 
+// headerStaticValuePGText stores the static value source for a header. A non-nil
+// value pointer with an empty string, or a non-secret header with no value and
+// no pass-through source, means the header opts into attached-environment
+// resolution at serve time (ADR-0002).
+func headerStaticValuePGText(h *gen.HeaderInput) pgtype.Text {
+	if h.Value != nil {
+		return conv.PtrToPGText(h.Value)
+	}
+
+	hasPassThrough := h.ValueFromRequestHeader != nil && *h.ValueFromRequestHeader != ""
+	if hasPassThrough {
+		return pgtype.Text{Valid: false}
+	}
+
+	isSecret := h.IsSecret != nil && *h.IsSecret
+	if isSecret {
+		return pgtype.Text{Valid: false}
+	}
+
+	return pgtype.Text{String: "", Valid: true}
+}
+
 // validateHeaderInput checks that exactly one of value or value_from_request_header is provided.
 // When preserveNullSecretValue is true (updates), secret headers may omit value to preserve
 // the existing stored value.
 func validateHeaderInput(h *gen.HeaderInput, preserveNullSecretValue bool) error {
-	hasValue := h.Value != nil && *h.Value != ""
-	hasValueFromRequestHeader := h.ValueFromRequestHeader != nil && *h.ValueFromRequestHeader != ""
+	hasPassThrough := h.ValueFromRequestHeader != nil && *h.ValueFromRequestHeader != ""
+	hasExplicitStatic := h.Value != nil
 	isSecret := h.IsSecret != nil && *h.IsSecret
+	isEnvSourced := !hasExplicitStatic && !hasPassThrough && !isSecret
+	hasStaticValue := hasExplicitStatic || isEnvSourced
 
 	// For updates, secret headers can omit value to preserve the existing stored value
-	if preserveNullSecretValue && isSecret && !hasValue && !hasValueFromRequestHeader {
+	if preserveNullSecretValue && isSecret && !hasExplicitStatic && !hasPassThrough {
 		return nil
 	}
 
-	if hasValue == hasValueFromRequestHeader {
+	if hasStaticValue == hasPassThrough {
 		return fmt.Errorf("header %q must specify exactly one of value or value_from_request_header", h.Name)
 	}
 
-	if hasValueFromRequestHeader && isSecret {
+	if hasExplicitStatic && *h.Value == "" && isSecret {
+		return fmt.Errorf("header %q: environment-sourced headers cannot be marked as secret", h.Name)
+	}
+
+	if hasPassThrough && isSecret {
 		return fmt.Errorf("header %q: pass-through headers cannot be marked as secret", h.Name)
 	}
 
