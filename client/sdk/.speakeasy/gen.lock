@@ -6718,6 +6718,33 @@ examples:
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": false}
         "500":
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": true, "timeout": false}
+  listShadowMCPInventory:
+    speakeasy-default-list-shadow-MCP-inventory:
+      parameters:
+        query:
+          project_id: "6b899ed5-f939-40c4-b6bc-8a61c885cf97"
+          limit: 50
+      responses:
+        "200":
+          application/json: {"servers": []}
+        "400":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": false}
+        "500":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": false}
+  listShadowMCPInventoryUsers:
+    speakeasy-default-list-shadow-MCP-inventory-users:
+      parameters:
+        query:
+          project_id: "454ed70e-fcba-4241-bc9b-4f19ab7d47a5"
+          server_url: "https://trustworthy-pine.net"
+          limit: 50
+      responses:
+        "200":
+          application/json: {"users": []}
+        "400":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
+        "500":
+          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
   listSlackApps:
     speakeasy-default-list-slack-apps:
       responses:
@@ -8150,33 +8177,6 @@ examples:
       responses:
         "200":
           application/json: {"message": "<value>", "verified": true}
-        "400":
-          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
-        "500":
-          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
-  listShadowMCPInventory:
-    speakeasy-default-list-shadow-MCP-inventory:
-      parameters:
-        query:
-          project_id: "6b899ed5-f939-40c4-b6bc-8a61c885cf97"
-          limit: 50
-      responses:
-        "200":
-          application/json: {"servers": []}
-        "400":
-          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": false}
-        "500":
-          application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": false}
-  listShadowMCPInventoryUsers:
-    speakeasy-default-list-shadow-MCP-inventory-users:
-      parameters:
-        query:
-          project_id: "454ed70e-fcba-4241-bc9b-4f19ab7d47a5"
-          server_url: "https://trustworthy-pine.net"
-          limit: 50
-      responses:
-        "200":
-          application/json: {"users": []}
         "400":
           application/json: {"fault": false, "id": "123abc", "message": "parameter 'p' must be an integer", "name": "bad_request", "temporary": false, "timeout": true}
         "500":

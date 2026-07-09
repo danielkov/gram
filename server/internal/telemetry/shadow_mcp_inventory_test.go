@@ -327,9 +327,11 @@ func TestListShadowMCPInventoryUsers_FromTelemetry(t *testing.T) {
 
 	require.Len(t, users, 2)
 	assert.Equal(t, "ada@example.com", users[0].UserKey)
+	assert.Equal(t, "ada@example.com", users[0].UserEmail)
 	assert.EqualValues(t, 2, users[0].CallCount)
 	assert.Equal(t, base.Add(time.Minute), users[0].LastCalled)
 	assert.Equal(t, "grace@example.com", users[1].UserKey)
+	assert.Equal(t, "grace@example.com", users[1].UserEmail)
 	assert.EqualValues(t, 1, users[1].CallCount)
 	assert.Equal(t, base.Add(2*time.Minute), users[1].LastCalled)
 }
